@@ -11,7 +11,7 @@ def convectivecore(background,refl,minZdiff,types,dBZformaxconvradius,
   #Allocate isCore, a matrix that contains whether a grid point contains a convective core
   #and convsfmat, what will ultimately be the final rain-type classification.
   isCore = np.ones(background.shape)
-  convsfmat = 10*np.ones((refl.shape),dtype=np.int)
+  convsfmat = 10*np.ones((refl.shape),dtype=np.int16)
 
   #Allocate zDiff, the variable representing the excess over the background dBZ
   #an echo must achieve to be considered a convective core.
@@ -66,10 +66,10 @@ def convectivecore(background,refl,minZdiff,types,dBZformaxconvradius,
   n = [np.int16(np.floor(x/dx)) for x in d]
 
   #Allocate mask
-  maskind = np.zeros((refl.shape),dtype=np.int)
+  maskind = np.zeros((refl.shape),dtype=np.int16)
   for k in range(0,len(I)):
     #dummy saves that result so far. Initialize as a bunch of zeroes.
-    dummy = np.zeros((refl.shape),dtype=np.int)
+    dummy = np.zeros((refl.shape),dtype=np.int16)
  
     #Make mask for convective cores close to the edge of the domain
     nlow = n[np.int16(convRadiuskm[I[k],J[k]]-6)]
